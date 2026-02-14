@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dla Juleczki ❤️</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f5;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 320px;
+            padding: 25px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.1);
+        }
+
+        .gif-container img { 
+            width: 120px; 
+            margin-bottom: 10px; 
+        }
+
+        h1 { 
+            color: #d63384; 
+            font-size: 1.3rem; 
+            margin: 10px 0 20px 0;
+            line-height: 1.4;
+        }
+
+        /* MAŁY OBSZAR RUCHU */
+        .btn-wrapper { 
+            position: relative; 
+            width: 100%; 
+            height: 100px; /* Przycisk będzie krążył blisko */
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            position: absolute;
+            transition: all 0.15s ease-out;
+            touch-action: manipulation;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            left: 50%;
+            top: 0;
+            transform: translateX(-110%);
+            z-index: 100;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            left: 50%;
+            top: 0;
+            transform: translateX(10%);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/gU_pSp9_7D0AAAAi/mochi-peach-cat-cat-love.gif" alt="Cute Cats">
+        </div>
+
+        <h1>Juleczko moja, czy zostaniesz moją Walentynką? ❤️</h1>
+
+        <div class="btn-wrapper" id="area">
+            <button id="yesBtn" onclick="celebrate()">TAK!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">NIE</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const area = document.getElementById('area');
+            
+            // Obliczanie granic wewnątrz małego wrapper'a
+            const maxX = area.clientWidth - btn.clientWidth;
+            const maxY = area.clientHeight - btn.clientHeight;
+
+            // Losowanie pozycji
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Zastosowanie nowej pozycji
+            btn.style.transform = 'none';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function celebrate() {
+            document.body.innerHTML = `
+                <div style="text-align:center; padding: 20px; animation: fadeIn 0.5s;">
+                    <img src="https://media.tenor.com/Z86S8pS_38AAAAAi/peach-goma-peach-and-goma.gif" style="width:200px;">
+                    <h1 style="color:#d63384; font-size:2rem; margin-top:20px;">Jeeeej! ❤️<br>Najlepsza decyzja!</h1>
+                </div>
+                <style>
+                    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+                </style>
+            `;
+            document.body.style.backgroundColor = "#ffe4e1";
+        }
+    </script>
+
+</body>
+</html>
